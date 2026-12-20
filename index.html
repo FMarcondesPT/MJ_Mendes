@@ -78,9 +78,26 @@
         -moz-osx-font-smoothing: grayscale;
       }
 
-      /* Logótipo PNG com fundo transparente nativo */
+      /* Logótipo PNG com fundo transparente nativo e dimensões garantidas (independente do CDN) */
+      .site-header-inner {
+        height: 132px;
+      }
+      .logo-link {
+        margin-left: 5mm;
+      }
       .logo-img {
         background: transparent;
+        height: 115px;
+        width: auto;
+        display: block;
+      }
+      @media (min-width: 640px) {
+        .site-header-inner {
+          height: 172px;
+        }
+        .logo-img {
+          height: 154px;
+        }
       }
 
       /* Camadas das ondas orgânicas do Hero (valores rgba explícitos para fidelidade em ambos os temas) */
@@ -317,24 +334,24 @@
 
     <!-- 1. Cabeçalho superior limpo (3 zonas: Marca | Navegação | Idioma + Tema) -->
     <header
-      class="sticky top-0 z-30 w-full border-b border-black/[0.06] dark:border-white/[0.08] bg-white/85 dark:bg-[#050910]/85 backdrop-blur-md transition-colors duration-200"
+      class="relative z-30 w-full border-b border-black/[0.06] dark:border-white/[0.08] bg-white/85 dark:bg-[#050910]/85 backdrop-blur-md transition-colors duration-200"
     >
-      <div class="w-full max-w-6xl mx-auto px-5 sm:px-8 h-[88px] sm:h-[112px] flex items-center justify-between gap-4 sm:gap-8">
+      <div class="site-header-inner w-full max-w-6xl mx-auto px-5 sm:px-8 h-[132px] sm:h-[172px] flex items-center justify-between gap-4 sm:gap-8">
         <!-- Zona 1: Logótipo Mendes Reinigung -->
         <a
           href="#top"
           aria-label="Mendes Reinigung - Cleaning Service"
-          class="flex items-center whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+          class="logo-link flex items-center whitespace-nowrap shrink-0 ml-[5mm] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
         >
           <!-- Coloque o ficheiro "logo.png" (fundo transparente) na mesma pasta que este index.html -->
           <img
             src="logo.png"
             alt="Mendes Reinigung - Cleaning Service"
-            width="82"
-            height="96"
+            width="132"
+            height="154"
             decoding="async"
             fetchpriority="high"
-            class="logo-img h-[72px] sm:h-[96px] w-auto object-contain select-none"
+            class="logo-img h-[115px] sm:h-[154px] w-auto object-contain select-none"
           />
         </a>
 
@@ -423,7 +440,7 @@
       <!-- 2. Hero assimétrico com ondas orgânicas e moldura circular interativa -->
       <section
         aria-labelledby="hero-title"
-        class="relative w-full overflow-hidden lg:min-h-[calc(100svh-112px)] flex items-center"
+        class="relative w-full overflow-hidden lg:min-h-[calc(100svh-172px)] flex items-center"
       >
         <!-- Ondas orgânicas decorativas no canto inferior direito (inspiradas na referência) -->
         <div
