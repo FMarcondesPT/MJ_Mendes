@@ -1,0 +1,1517 @@
+<!doctype html>
+<html lang="de" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mendes Reinigung – Cleaning Service | Website im Aufbau</title>
+    <meta
+      name="description"
+      content="Professionelle Reinigung in Gsteigwiler und der Schweiz. Unser neuer Webauftritt entsteht gerade – für Anfragen und Offerten erreichen Sie uns direkt."
+    />
+    <meta property="og:title" content="Mendes Reinigung – Cleaning Service" />
+    <meta
+      property="og:description"
+      content="Professionelle Reinigung in Gsteigwiler und der Schweiz. Für Anfragen und Offerten erreichen Sie uns direkt über unsere Kontaktkanäle."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050910" id="meta-theme-color" />
+
+    <!-- Aplica o tema salvo antes da renderização para evitar flash de cor -->
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('mendes_theme');
+          var root = document.documentElement;
+          if (savedTheme === 'light') {
+            root.classList.remove('dark');
+            document.getElementById('meta-theme-color').setAttribute('content', '#FFFFFF');
+          } else {
+            root.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    <!-- Tipografia (Google Fonts com fallback de sistema) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN (sem necessidade de build / npm) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              electric: '#00A8FF',
+              'electric-light': '#0082C8',
+              aqua: '#22C7D6',
+              'aqua-soft': '#DDF7FC',
+              navy: '#0F2140',
+              emeraldbrand: '#39D353',
+              'emeraldbrand-light': '#15803D',
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+              sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Logótipo PNG com fundo transparente nativo */
+      .logo-img {
+        background: transparent;
+      }
+
+      /* Camadas das ondas orgânicas do Hero (valores rgba explícitos para fidelidade em ambos os temas) */
+      .wave-back {
+        fill: rgba(107, 228, 242, 0.38);
+      }
+      .wave-front {
+        fill: rgba(62, 214, 234, 0.52);
+      }
+      .wave-line-primary {
+        stroke: rgba(255, 255, 255, 0.92);
+      }
+      .wave-line-emerald {
+        stroke: rgba(57, 211, 83, 0.52);
+      }
+
+      .dark .wave-back {
+        fill: rgba(0, 168, 255, 0.11);
+      }
+      .dark .wave-front {
+        fill: rgba(0, 119, 255, 0.14);
+      }
+      .dark .wave-line-primary {
+        stroke: rgba(0, 168, 255, 0.42);
+      }
+      .dark .wave-line-emerald {
+        stroke: rgba(57, 211, 83, 0.34);
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      /* Animações suaves de entrada ao carregar (compositor-only: transform & opacity) */
+      @keyframes riseIn {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 20px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      @keyframes circleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.92) translate3d(0, 18px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translate3d(0, 0, 0);
+        }
+      }
+
+      @keyframes waveSweep {
+        from {
+          opacity: 0;
+          transform: translate3d(48px, 34px, 0) scale(1.03);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+
+      @keyframes sparkleFloat {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 0.92;
+        }
+        50% {
+          transform: translate3d(0, -6px, 0) scale(1.08);
+          opacity: 1;
+        }
+      }
+
+      @keyframes sparkleFadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.4) rotate(-18deg);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+        }
+      }
+
+      .anim-rise {
+        opacity: 0;
+        animation: riseIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .anim-d1 {
+        animation-delay: 0.06s;
+      }
+      .anim-d2 {
+        animation-delay: 0.14s;
+      }
+      .anim-d3 {
+        animation-delay: 0.22s;
+      }
+      .anim-d4 {
+        animation-delay: 0.3s;
+      }
+      .anim-d5 {
+        animation-delay: 0.38s;
+      }
+
+      .anim-circle {
+        opacity: 0;
+        animation: circleIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+      }
+
+      .anim-wave {
+        opacity: 0;
+        animation: waveSweep 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+      }
+
+      .anim-sparkle {
+        opacity: 0;
+        animation:
+          sparkleFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards,
+          sparkleFloat 4.8s ease-in-out 1.1s infinite;
+      }
+
+      .anim-sparkle-slow {
+        opacity: 0;
+        animation:
+          sparkleFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards,
+          sparkleFloat 5.6s ease-in-out 1.25s infinite reverse;
+      }
+
+      /* Cartões de destaque no Hero */
+      .service-tile {
+        transition:
+          transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 200ms ease,
+          border-color 200ms ease,
+          box-shadow 200ms ease;
+      }
+
+      .service-tile:hover {
+        transform: translate3d(0, -3px, 0);
+      }
+
+      /* Crossfade do frame circular do Hero */
+      .hero-slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.04);
+        transition:
+          opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .hero-slide.is-active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Halo radial subtil no modo escuro */
+      .dark .hero-circle-glow {
+        background:
+          radial-gradient(circle at 50% 50%, rgba(0, 168, 255, 0.22) 0%, rgba(0, 168, 255, 0.08) 38%, rgba(0, 168, 255, 0) 68%);
+      }
+
+      .light-hero-glow {
+        background:
+          radial-gradient(circle at 50% 50%, rgba(34, 199, 214, 0.16) 0%, rgba(34, 199, 214, 0.05) 40%, rgba(34, 199, 214, 0) 68%);
+      }
+
+      /* Reveal suave nas secções ao fazer scroll (conteúdo já visível no fallback sem JS) */
+      .reveal-ready .reveal {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+        transition:
+          opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-ready .reveal.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      /* Ondas responsivas com ligeiro parallax por mouse */
+      .parallax-layer {
+        will-change: transform;
+        transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Respeita preferência de movimento reduzido */
+      @media (prefers-reduced-motion: reduce) {
+        .anim-rise,
+        .anim-circle,
+        .anim-wave,
+        .anim-sparkle,
+        .anim-sparkle-slow,
+        .reveal-ready .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          animation: none !important;
+          transition: none !important;
+        }
+        .parallax-layer {
+          transform: none !important;
+        }
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    id="top"
+    class="relative min-h-screen flex flex-col bg-white text-[#0F2140] dark:bg-[#050910] dark:text-[#E2E8F0] font-sans transition-colors duration-200 selection:bg-electric/20 selection:text-inherit overflow-x-hidden"
+  >
+    <!-- Canvas interativo de fundo (bolhas de água frescas, brilhos e ondas ao clicar/mover) -->
+    <canvas
+      id="bg-canvas"
+      aria-hidden="true"
+      class="fixed inset-0 w-full h-full pointer-events-none z-0"
+    ></canvas>
+
+    <!-- 1. Cabeçalho superior limpo (3 zonas: Marca | Navegação | Idioma + Tema) -->
+    <header
+      class="sticky top-0 z-30 w-full border-b border-black/[0.06] dark:border-white/[0.08] bg-white/85 dark:bg-[#050910]/85 backdrop-blur-md transition-colors duration-200"
+    >
+      <div class="w-full max-w-6xl mx-auto px-5 sm:px-8 h-[72px] sm:h-[76px] flex items-center justify-between gap-4 sm:gap-8">
+        <!-- Zona 1: Logótipo Mendes Reinigung -->
+        <a
+          href="#top"
+          class="flex items-center gap-2.5 whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+        >
+          <!-- Coloque o ficheiro "logo.png" (fundo transparente) na mesma pasta que este index.html -->
+          <img
+            src="logo.png"
+            alt="Mendes Reinigung - Cleaning Service"
+            width="48"
+            height="56"
+            decoding="async"
+            fetchpriority="high"
+            class="logo-img h-12 sm:h-[54px] w-auto object-contain select-none"
+          />
+          <span class="hidden sm:inline font-display text-[15px] font-bold tracking-[-0.02em] text-navy dark:text-white whitespace-nowrap">
+            Mendes Reinigung
+          </span>
+        </a>
+
+        <!-- Zona 2: Links de navegação simples -->
+        <nav
+          aria-label="Hauptnavigation"
+          data-i18n-aria="mainNavLabel"
+          class="hidden md:flex items-center gap-7 text-[14px] font-medium text-slate-600 dark:text-[#CBD5E1]"
+        >
+          <a
+            href="#top"
+            data-i18n="navHome"
+            class="whitespace-nowrap shrink-0 text-electric-light dark:text-electric transition-colors duration-150 hover:text-navy dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded"
+          >
+            Start
+          </a>
+          <a
+            href="#kontakt"
+            data-i18n="navContact"
+            class="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-electric-light dark:hover:text-electric focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded"
+          >
+            Kontakt
+          </a>
+        </nav>
+
+        <!-- Zona 3: Seletor de idioma DE | PT | EN + Alternância Dark / Light -->
+        <div class="flex items-center gap-2 shrink-0">
+          <nav
+            aria-label="Sprachauswahl"
+            data-i18n-aria="langNavLabel"
+            class="inline-flex items-center gap-0.5 p-1 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#F4F7FA] dark:bg-[#0B111C]"
+          >
+            <button
+              type="button"
+              data-lang="de"
+              aria-pressed="true"
+              class="lang-btn min-w-[34px] sm:min-w-[36px] h-8 px-2 rounded-md text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+            >
+              DE
+            </button>
+            <button
+              type="button"
+              data-lang="pt"
+              aria-pressed="false"
+              class="lang-btn min-w-[34px] sm:min-w-[36px] h-8 px-2 rounded-md text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+            >
+              PT
+            </button>
+            <button
+              type="button"
+              data-lang="en"
+              aria-pressed="false"
+              class="lang-btn min-w-[34px] sm:min-w-[36px] h-8 px-2 rounded-md text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+            >
+              EN
+            </button>
+          </nav>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            aria-label="Helles Design aktivieren"
+            title="Helles / Dunkles Design"
+            class="flex items-center justify-center w-10 h-10 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#F4F7FA] dark:bg-[#0B111C] text-slate-700 dark:text-[#CBD5E1] hover:border-electric-light/40 dark:hover:border-electric/45 hover:text-navy dark:hover:text-white transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+          >
+            <svg class="hidden dark:block w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg class="block dark:hidden w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 w-full">
+      <!-- 2. Hero assimétrico com ondas orgânicas e moldura circular interativa -->
+      <section
+        aria-labelledby="hero-title"
+        class="relative w-full overflow-hidden lg:min-h-[calc(100svh-76px)] flex items-center"
+      >
+        <!-- Ondas orgânicas decorativas no canto inferior direito (inspiradas na referência) -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
+        >
+          <div class="anim-wave absolute inset-0">
+            <svg
+              class="parallax-layer absolute bottom-0 right-0 w-[125%] sm:w-[100%] lg:w-[88%] max-w-none h-[56%] sm:h-[68%] lg:h-[82%]"
+              data-parallax="14"
+              viewBox="0 0 1200 620"
+              preserveAspectRatio="none"
+            >
+              <!-- Camada suave de fundo -->
+              <path
+                d="M1200,40 C1080,82 1030,192 980,295 C920,418 790,455 620,452 C435,449 305,498 180,620 L1200,620 Z"
+                class="wave-back"
+              />
+              <!-- Onda principal -->
+              <path
+                d="M1200,150 C1105,215 1035,318 935,392 C825,472 685,488 510,502 C370,513 285,554 220,620 L1200,620 Z"
+                class="wave-front"
+              />
+              <!-- Linha fluida branca (claro) / azul elétrica (escuro) -->
+              <path
+                d="M275,620 C385,515 545,485 735,470 C925,455 1075,390 1200,265"
+                fill="none"
+                stroke-width="2.5"
+                class="wave-line-primary"
+              />
+              <!-- Detalhe fino esmeralda (remetendo à cor verde do logótipo) -->
+              <path
+                d="M425,620 C545,542 695,522 865,505 C1015,490 1125,442 1200,368"
+                fill="none"
+                stroke-width="2"
+                class="wave-line-emerald"
+              />
+            </svg>
+          </div>
+
+          <!-- Grelha discreta de pontos no canto inferior direito -->
+          <div
+            class="parallax-layer hidden sm:grid grid-cols-5 gap-3.5 absolute bottom-8 right-8 lg:bottom-11 lg:right-12 opacity-65 dark:opacity-35"
+            data-parallax="22"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-electric"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-electric"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-electric"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-electric"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-electric"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-emeraldbrand"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-electric"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-electric"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-electric"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white dark:bg-electric"></span>
+          </div>
+        </div>
+
+        <!-- Conteúdo do Hero -->
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-12 sm:pb-20 lg:py-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <!-- Coluna esquerda: Headline, subtítulo, 3 serviços rápidos e CTA principal -->
+            <div class="lg:col-span-6 flex flex-col items-start text-left">
+              <!-- Indicação discreta sem cápsula/pill -->
+              <div class="anim-rise anim-d1 inline-flex items-center gap-2.5 text-[13px] font-medium text-slate-600 dark:text-[#CBD5E1]">
+                <span aria-hidden="true" class="inline-block w-5 h-[2.5px] rounded-full bg-gradient-to-r from-electric-light to-emeraldbrand-light dark:from-electric dark:to-emeraldbrand"></span>
+                <span data-i18n="badge">Website im Aufbau</span>
+                <span aria-hidden="true" class="text-black/20 dark:text-white/25">·</span>
+                <span data-i18n="locationValue">Gsteigwiler, Schweiz</span>
+              </div>
+
+              <!-- Título principal com destaque cromático no primeiro termo -->
+              <h1
+                id="hero-title"
+                class="anim-rise anim-d2 mt-4 font-display text-[2.45rem] sm:text-[3.15rem] lg:text-[3.55rem] font-extrabold tracking-[-0.03em] leading-[1.06] text-balance"
+              >
+                <span data-i18n="heroTitleAccent" class="block text-[#18B7CB] dark:text-electric">Professionelle</span>
+                <span data-i18n="heroTitleRest" class="block text-navy dark:text-white">Reinigung</span>
+              </h1>
+
+              <p
+                data-i18n="heroSubtitle"
+                class="anim-rise anim-d3 mt-4 sm:mt-5 text-[15.5px] sm:text-[16.5px] leading-[1.65] text-slate-600 dark:text-[#A3B2C6] max-w-[46ch]"
+              >
+                Unser neuer Webauftritt entsteht gerade. Für Offerten und Termine erreichen Sie uns jederzeit direkt über die folgenden Kanäle.
+              </p>
+
+              <!-- 3 Cartões compactos de serviço inspirados na referência (interativos: trocam a foto circular) -->
+              <div
+                role="tablist"
+                aria-label="Leistungsübersicht"
+                data-i18n-aria="servicesHeading"
+                class="anim-rise anim-d4 mt-9 sm:mt-10 w-full max-w-[500px] grid grid-cols-3 gap-2.5 sm:gap-3.5"
+              >
+                <!-- Tile 1: Residencial -->
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-hero-service="0"
+                  class="hero-tab service-tile relative flex flex-col items-center justify-start text-center pt-8 pb-4 px-2 sm:px-3 rounded-2xl bg-[#B8F2FA]/75 hover:bg-[#9FEBF7]/85 border border-[#18B7CB]/25 dark:bg-[#0D1E30]/90 dark:hover:bg-[#112840] dark:border-electric/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+                >
+                  <span class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white border-2 border-white dark:bg-[#0A2540] dark:text-electric dark:border-[#050910] shadow-sm">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                      <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                  </span>
+                  <span data-i18n="tile1Title" class="text-[12.5px] sm:text-[13px] font-bold leading-tight text-navy dark:text-white">
+                    Wohnung &amp; Haus
+                  </span>
+                  <span data-i18n="tile1Sub" class="mt-1 text-[11px] leading-snug text-slate-700/85 dark:text-[#9CB0C9] hidden sm:block">
+                    Unterhalt &amp; Grundreinigung
+                  </span>
+                </button>
+
+                <!-- Tile 2: Escritórios -->
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-hero-service="1"
+                  class="hero-tab service-tile relative flex flex-col items-center justify-start text-center pt-8 pb-4 px-2 sm:px-3 rounded-2xl bg-[#DDF7FC]/80 hover:bg-[#B8F2FA]/85 border border-transparent dark:bg-[#0A1522]/85 dark:hover:bg-[#112840] dark:border-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+                >
+                  <span class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white border-2 border-white dark:bg-[#0E1E30] dark:text-[#CBD5E1] dark:border-[#050910] shadow-sm">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="16" height="20" x="4" y="2" rx="2" ry="2" />
+                      <path d="M9 22v-4h6v4" />
+                      <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01" />
+                    </svg>
+                  </span>
+                  <span data-i18n="tile2Title" class="text-[12.5px] sm:text-[13px] font-bold leading-tight text-navy dark:text-white">
+                    Büro &amp; Gewerbe
+                  </span>
+                  <span data-i18n="tile2Sub" class="mt-1 text-[11px] leading-snug text-slate-700/85 dark:text-[#9CB0C9] hidden sm:block">
+                    Praxen &amp; Geschäftsräume
+                  </span>
+                </button>
+
+                <!-- Tile 3: Fim de arrendamento -->
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-hero-service="2"
+                  class="hero-tab service-tile relative flex flex-col items-center justify-start text-center pt-8 pb-4 px-2 sm:px-3 rounded-2xl bg-[#DDF7FC]/80 hover:bg-[#B8F2FA]/85 border border-transparent dark:bg-[#0A1522]/85 dark:hover:bg-[#112840] dark:border-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+                >
+                  <span class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white border-2 border-white dark:bg-[#0E1E30] dark:text-[#CBD5E1] dark:border-[#050910] shadow-sm">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span data-i18n="tile3Title" class="text-[12.5px] sm:text-[13px] font-bold leading-tight text-navy dark:text-white">
+                    Umzug &amp; Übergabe
+                  </span>
+                  <span data-i18n="tile3Sub" class="mt-1 text-[11px] leading-snug text-slate-700/85 dark:text-[#9CB0C9] hidden sm:block">
+                    Gründliche Endreinigung
+                  </span>
+                </button>
+              </div>
+
+              <!-- CTA principal + atalho telefónico discreto -->
+              <div class="anim-rise anim-d5 mt-7 sm:mt-8 flex flex-wrap items-center gap-4 sm:gap-5">
+                <a
+                  href="#kontakt"
+                  class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-navy text-white hover:bg-[#193563] dark:bg-electric dark:text-[#031320] dark:hover:bg-[#22B7FF] font-display text-[15px] font-bold tracking-[-0.01em] shadow-[0_10px_24px_-10px_rgba(15,33,64,0.45)] dark:shadow-[0_12px_28px_-10px_rgba(0,168,255,0.45)] transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy dark:focus-visible:ring-electric dark:focus-visible:ring-offset-[#050910]"
+                >
+                  <span data-i18n="heroCta">Kontakt aufnehmen</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+
+                <a
+                  href="tel:+41783157728"
+                  class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-navy/85 dark:text-[#CBD5E1] hover:text-electric-light dark:hover:text-electric transition-colors duration-150 tabular-nums whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded"
+                >
+                  <svg class="w-4 h-4 text-electric-light dark:text-electric shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span>+41 78 315 77 28</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Coluna direita: Showcase circular interativo + estrelas subtis -->
+            <div class="lg:col-span-6 relative flex flex-col items-center lg:items-end justify-center">
+              <div class="relative anim-circle">
+                <!-- Halo suave atrás do círculo -->
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute -inset-12 rounded-full light-hero-glow dark:hidden"
+                ></div>
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute -inset-14 rounded-full hidden dark:block hero-circle-glow"
+                ></div>
+
+                <!-- Estrelas / brilhos delicados à esquerda do círculo -->
+                <div
+                  aria-hidden="true"
+                  class="parallax-layer pointer-events-none absolute top-[46%] -left-5 sm:-left-8 z-20 flex flex-col gap-1.5"
+                  data-parallax="-18"
+                >
+                  <svg class="anim-sparkle w-5 h-5 sm:w-6 sm:h-6 text-[#5CE1F0] dark:text-electric" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1.5C12.7 7.8 16.2 11.3 22.5 12C16.2 12.7 12.7 16.2 12 22.5C11.3 16.2 7.8 12.7 1.5 12C7.8 11.3 11.3 7.8 12 1.5Z" />
+                  </svg>
+                  <svg class="anim-sparkle-slow w-3.5 h-3.5 ml-3 text-[#39D353]/80 dark:text-emeraldbrand/85" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1.5C12.7 7.8 16.2 11.3 22.5 12C16.2 12.7 12.7 16.2 12 22.5C11.3 16.2 7.8 12.7 1.5 12C7.8 11.3 11.3 7.8 12 1.5Z" />
+                  </svg>
+                </div>
+
+                <!-- Estrelas / brilhos delicados à direita do círculo -->
+                <div
+                  aria-hidden="true"
+                  class="parallax-layer pointer-events-none absolute top-[18%] -right-3 sm:-right-7 z-20 flex flex-col items-end gap-2"
+                  data-parallax="20"
+                >
+                  <svg class="anim-sparkle-slow w-7 h-7 sm:w-8 sm:h-8 text-[#5CE1F0] dark:text-white/90 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1.5C12.7 7.8 16.2 11.3 22.5 12C16.2 12.7 12.7 16.2 12 22.5C11.3 16.2 7.8 12.7 1.5 12C7.8 11.3 11.3 7.8 12 1.5Z" />
+                  </svg>
+                  <svg class="anim-sparkle w-4 h-4 mr-1 text-electric-light/85 dark:text-electric" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1.5C12.7 7.8 16.2 11.3 22.5 12C16.2 12.7 12.7 16.2 12 22.5C11.3 16.2 7.8 12.7 1.5 12C7.8 11.3 11.3 7.8 12 1.5Z" />
+                  </svg>
+                </div>
+
+                <!-- Moldura circular principal das fotografias reais em fotos/ -->
+                <div
+                  class="relative w-[min(84vw,420px)] sm:w-[440px] lg:w-[450px] xl:w-[485px] aspect-square rounded-full p-2.5 sm:p-3 bg-white dark:bg-[#0B1422] border border-black/[0.05] dark:border-electric/25 shadow-[0_28px_64px_-22px_rgba(15,33,64,0.22)] dark:shadow-[0_32px_72px_-20px_rgba(0,168,255,0.24)]"
+                >
+                  <div class="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#DFF7FC] via-[#C2EEF7] to-[#E4F8EC] dark:from-[#0C1C2E] dark:via-[#081523] dark:to-[#082018]">
+                    <!-- Fallback subtil caso falte alguma imagem -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-600/70 dark:text-slate-400/70">
+                      <svg class="w-10 h-10 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                      </svg>
+                      <span class="text-xs font-medium">Mendes Reinigung</span>
+                    </div>
+
+                    <img
+                      src="fotos/residencial.jpg"
+                      alt="Wohnungs- und Hausreinigung"
+                      data-i18n-alt="service1Title"
+                      class="hero-slide is-active"
+                      onerror="this.style.opacity='0';"
+                    />
+                    <img
+                      src="fotos/escritorios.jpg"
+                      alt="Büro- und Gewerbereinigung"
+                      data-i18n-alt="service2Title"
+                      class="hero-slide"
+                      onerror="this.style.opacity='0';"
+                    />
+                    <img
+                      src="fotos/fim-arrendamento.jpg"
+                      alt="Umzugs- und Endreinigung"
+                      data-i18n-alt="service3Title"
+                      class="hero-slide"
+                      onerror="this.style.opacity='0';"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Indicadores discretos sincronizados com os 3 serviços -->
+              <div class="mt-5 flex items-center justify-center gap-2 lg:w-[450px] xl:w-[485px]" aria-label="Foto wechseln">
+                <button
+                  type="button"
+                  data-hero-dot="0"
+                  aria-label="Wohnungs- & Hausreinigung"
+                  data-i18n-aria="service1Title"
+                  class="hero-dot h-2 w-7 rounded-full bg-navy dark:bg-electric transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+                ></button>
+                <button
+                  type="button"
+                  data-hero-dot="1"
+                  aria-label="Büro- & Gewerbereinigung"
+                  data-i18n-aria="service2Title"
+                  class="hero-dot h-2 w-2.5 rounded-full bg-navy/25 hover:bg-navy/50 dark:bg-white/25 dark:hover:bg-white/50 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+                ></button>
+                <button
+                  type="button"
+                  data-hero-dot="2"
+                  aria-label="Umzugs- & Endreinigung"
+                  data-i18n-aria="service3Title"
+                  class="hero-dot h-2 w-2.5 rounded-full bg-navy/25 hover:bg-navy/50 dark:bg-white/25 dark:hover:bg-white/50 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+                ></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Secção de Contactos diretos compactos + Redes sociais logo abaixo -->
+      <section
+        id="kontakt"
+        aria-labelledby="contact-heading"
+        class="relative w-full py-16 sm:py-20 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#F5FAFC] dark:bg-[#070C16]"
+      >
+        <div class="w-full max-w-4xl mx-auto px-5 sm:px-8 reveal">
+          <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
+            <h2
+              id="contact-heading"
+              data-i18n="contactHeading"
+              class="font-display text-2xl sm:text-[2rem] font-bold tracking-[-0.025em] text-navy dark:text-white"
+            >
+              Direktkontakt
+            </h2>
+            <p data-i18n="contactNote" class="mt-2 text-sm text-slate-600 dark:text-[#94A3B8]">
+              Antwort auf Anfrage · DE / PT / EN
+            </p>
+          </div>
+
+          <div class="max-w-2xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- =================================================================
+                   EDITAR AQUI: CONTACTO 1
+                   Altere os links tel: e wa.me e o texto do número abaixo.
+                   ================================================================= -->
+              <div class="flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border border-black/[0.07] dark:border-white/[0.1] bg-white dark:bg-[#0B121E] shadow-[0_6px_20px_-14px_rgba(15,33,64,0.16)] dark:shadow-none">
+                <a
+                  href="tel:+41783157728"
+                  class="text-[15.5px] font-semibold tracking-[0.01em] text-navy dark:text-white tabular-nums whitespace-nowrap hover:text-electric-light dark:hover:text-electric transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric rounded"
+                >
+                  +41 78 315 77 28
+                </a>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <a
+                    href="tel:+41783157728"
+                    aria-label="Telefon +41 78 315 77 28"
+                    title="Telefon"
+                    class="flex items-center justify-center w-9 h-9 rounded-xl border border-black/[0.07] dark:border-white/[0.1] bg-[#F4F8FB] dark:bg-[#111B2B] text-electric-light dark:text-electric hover:border-electric-light/50 dark:hover:border-electric/50 hover:bg-electric-light/[0.09] dark:hover:bg-electric/[0.14] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://wa.me/41783157728"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp +41 78 315 77 28"
+                    title="WhatsApp"
+                    class="flex items-center justify-center w-9 h-9 rounded-xl border border-black/[0.07] dark:border-white/[0.1] bg-[#F4F8FB] dark:bg-[#111B2B] text-emeraldbrand-light dark:text-emeraldbrand hover:border-emeraldbrand-light/50 dark:hover:border-emeraldbrand/50 hover:bg-emeraldbrand-light/[0.09] dark:hover:bg-emeraldbrand/[0.14] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emeraldbrand-light dark:focus-visible:ring-emeraldbrand"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.1-1.52A9.9 9.9 0 1 0 12.04 2Zm0 18.08a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.03.9.92-2.95-.2-.31a8.18 8.18 0 1 1 6.78 3.68Zm4.49-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.28.19-.53.07a6.68 6.68 0 0 1-1.97-1.22 7.36 7.36 0 0 1-1.36-1.7c-.14-.24-.01-.37.11-.5.11-.11.25-.28.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.04 0 1.21.88 2.38 1 2.54.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.21-.57.21-1.07.15-1.17-.07-.1-.23-.16-.47-.29Z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- =================================================================
+                   EDITAR AQUI: CONTACTO 2
+                   Altere os links tel: e wa.me e o texto do número abaixo.
+                   ================================================================= -->
+              <div class="flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border border-black/[0.07] dark:border-white/[0.1] bg-white dark:bg-[#0B121E] shadow-[0_6px_20px_-14px_rgba(15,33,64,0.16)] dark:shadow-none">
+                <a
+                  href="tel:+41783130046"
+                  class="text-[15.5px] font-semibold tracking-[0.01em] text-navy dark:text-white tabular-nums whitespace-nowrap hover:text-electric-light dark:hover:text-electric transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric rounded"
+                >
+                  +41 78 313 00 46
+                </a>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <a
+                    href="tel:+41783130046"
+                    aria-label="Telefon +41 78 313 00 46"
+                    title="Telefon"
+                    class="flex items-center justify-center w-9 h-9 rounded-xl border border-black/[0.07] dark:border-white/[0.1] bg-[#F4F8FB] dark:bg-[#111B2B] text-electric-light dark:text-electric hover:border-electric-light/50 dark:hover:border-electric/50 hover:bg-electric-light/[0.09] dark:hover:bg-electric/[0.14] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://wa.me/41783130046"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp +41 78 313 00 46"
+                    title="WhatsApp"
+                    class="flex items-center justify-center w-9 h-9 rounded-xl border border-black/[0.07] dark:border-white/[0.1] bg-[#F4F8FB] dark:bg-[#111B2B] text-emeraldbrand-light dark:text-emeraldbrand hover:border-emeraldbrand-light/50 dark:hover:border-emeraldbrand/50 hover:bg-emeraldbrand-light/[0.09] dark:hover:bg-emeraldbrand/[0.14] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emeraldbrand-light dark:focus-visible:ring-emeraldbrand"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.1-1.52A9.9 9.9 0 1 0 12.04 2Zm0 18.08a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.03.9.92-2.95-.2-.31a8.18 8.18 0 1 1 6.78 3.68Zm4.49-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.28.19-.53.07a6.68 6.68 0 0 1-1.97-1.22 7.36 7.36 0 0 1-1.36-1.7c-.14-.24-.01-.37.11-.5.11-.11.25-.28.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.04 0 1.21.88 2.38 1 2.54.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.21-.57.21-1.07.15-1.17-.07-.1-.23-.16-.47-.29Z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- E-mail e Localização -->
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14.5px] text-slate-600 dark:text-[#A3B2C6]">
+              <!-- EDITAR AQUI: E-MAIL -->
+              <a
+                href="mailto:info@mjmendesreinigung.ch"
+                class="inline-flex items-center gap-2 hover:text-navy dark:hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric rounded"
+              >
+                <svg class="w-4 h-4 text-electric-light dark:text-electric shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span class="underline underline-offset-4 decoration-black/15 dark:decoration-white/20">info@mjmendesreinigung.ch</span>
+              </a>
+
+              <span aria-hidden="true" class="hidden sm:inline text-black/20 dark:text-white/20">·</span>
+
+              <!-- EDITAR AQUI: LOCALIZAÇÃO -->
+              <div class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emeraldbrand-light dark:text-emeraldbrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span data-i18n="locationValue">Gsteigwiler, Schweiz</span>
+              </div>
+            </div>
+
+            <!-- =================================================================
+                 EDITAR AQUI: REDES SOCIAIS (posicionadas logo abaixo dos contactos)
+                 Instagram já configurado; substitua Facebook e LinkedIn pelos perfis oficiais.
+                 ================================================================= -->
+            <nav
+              aria-label="Soziale Medien"
+              data-i18n-aria="socialNavLabel"
+              class="mt-6 flex items-center justify-center gap-2.5"
+            >
+              <!-- Instagram -->
+              <a
+                href="https://www.instagram.com/mj.mendesreinigung?jplx=M2o3bTgyaGI0MWhj"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+                class="flex items-center justify-center w-10 h-10 rounded-xl border border-black/[0.08] dark:border-white/[0.11] bg-white dark:bg-[#0B121E] text-slate-600 dark:text-[#A3B2C6] hover:text-electric-light dark:hover:text-electric hover:border-electric-light/45 dark:hover:border-electric/50 transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+              >
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+
+              <!-- Facebook -->
+              <a
+                href="https://facebook.com/sua-pagina"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                title="Facebook"
+                class="flex items-center justify-center w-10 h-10 rounded-xl border border-black/[0.08] dark:border-white/[0.11] bg-white dark:bg-[#0B121E] text-slate-600 dark:text-[#A3B2C6] hover:text-electric-light dark:hover:text-electric hover:border-electric-light/45 dark:hover:border-electric/50 transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+              >
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </a>
+
+              <!-- LinkedIn -->
+              <a
+                href="https://linkedin.com/company/sua-empresa"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                class="flex items-center justify-center w-10 h-10 rounded-xl border border-black/[0.08] dark:border-white/[0.11] bg-white dark:bg-[#0B121E] text-slate-600 dark:text-[#A3B2C6] hover:text-electric-light dark:hover:text-electric hover:border-electric-light/45 dark:hover:border-electric/50 transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+              >
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. Rodapé minimalista -->
+    <footer class="relative z-10 w-full border-t border-black/[0.06] dark:border-white/[0.08] bg-[#F5FAFC] dark:bg-[#050910]">
+      <div class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-7 text-center">
+        <p data-i18n="footerCopy" class="text-xs text-slate-500 dark:text-[#7C8CA3]">
+          © 2026 Mendes Reinigung – Cleaning Service. Alle Rechte vorbehalten.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Seletor de idioma (DE | PT | EN), tema Dark / Light, carrossel circular e fundo animado interativo -->
+    <script>
+      (function () {
+        var translations = {
+          de: {
+            pageTitle: 'Mendes Reinigung – Cleaning Service | Website im Aufbau',
+            metaDescription:
+              'Professionelle Reinigung in Gsteigwiler und der Schweiz. Unser neuer Webauftritt entsteht gerade – für Anfragen und Offerten erreichen Sie uns direkt.',
+            badge: 'Website im Aufbau',
+            mainNavLabel: 'Hauptnavigation',
+            navHome: 'Start',
+            navContact: 'Kontakt',
+            langNavLabel: 'Sprachauswahl',
+            themeToLight: 'Helles Design aktivieren',
+            themeToDark: 'Dunkles Design aktivieren',
+            heroTitleAccent: 'Professionelle',
+            heroTitleRest: 'Reinigung',
+            heroSubtitle:
+              'Unser neuer Webauftritt entsteht gerade. Für Offerten und Termine erreichen Sie uns jederzeit direkt über die folgenden Kanäle.',
+            heroCta: 'Kontakt aufnehmen',
+            tile1Title: 'Wohnung & Haus',
+            tile1Sub: 'Unterhalt & Grundreinigung',
+            tile2Title: 'Büro & Gewerbe',
+            tile2Sub: 'Praxen & Geschäftsräume',
+            tile3Title: 'Umzug & Übergabe',
+            tile3Sub: 'Gründliche Endreinigung',
+            contactHeading: 'Direktkontakt',
+            contactNote: 'Antwort auf Anfrage · DE / PT / EN',
+            locationValue: 'Gsteigwiler, Schweiz',
+            servicesHeading: 'Leistungen',
+            service1Title: 'Wohnungs- & Hausreinigung',
+            service2Title: 'Büro- & Gewerbereinigung',
+            service3Title: 'Umzugs- & Endreinigung',
+            socialNavLabel: 'Soziale Medien',
+            footerCopy: '© 2026 Mendes Reinigung – Cleaning Service. Alle Rechte vorbehalten.',
+          },
+          pt: {
+            pageTitle: 'Mendes Reinigung – Cleaning Service | Website em Construção',
+            metaDescription:
+              'Limpeza profissional em Gsteigwiler e na Suíça. O nosso novo website está em produção – para orçamentos e marcações, contacte-nos diretamente.',
+            badge: 'Website em construção',
+            mainNavLabel: 'Navegação principal',
+            navHome: 'Início',
+            navContact: 'Contactos',
+            langNavLabel: 'Seleção de idioma',
+            themeToLight: 'Ativar modo claro',
+            themeToDark: 'Ativar modo escuro',
+            heroTitleAccent: 'Limpeza',
+            heroTitleRest: 'profissional',
+            heroSubtitle:
+              'O nosso novo website está em produção. Para orçamentos e marcações, continuamos disponíveis diretamente através dos canais abaixo.',
+            heroCta: 'Entrar em contacto',
+            tile1Title: 'Residencial',
+            tile1Sub: 'Casas & apartamentos',
+            tile2Title: 'Escritórios',
+            tile2Sub: 'Espaços comerciais',
+            tile3Title: 'Fim de arrendamento',
+            tile3Sub: 'Limpeza de entrega',
+            contactHeading: 'Contactos diretos',
+            contactNote: 'Resposta sob consulta · DE / PT / EN',
+            locationValue: 'Gsteigwiler, Suíça',
+            servicesHeading: 'Serviços',
+            service1Title: 'Limpeza residencial',
+            service2Title: 'Escritórios e espaços comerciais',
+            service3Title: 'Fim de arrendamento',
+            socialNavLabel: 'Redes sociais',
+            footerCopy: '© 2026 Mendes Reinigung – Cleaning Service. Todos os direitos reservados.',
+          },
+          en: {
+            pageTitle: 'Mendes Reinigung – Cleaning Service | Website Under Construction',
+            metaDescription:
+              'Professional cleaning in Gsteigwiler and Switzerland. Our new website is in production – reach us directly for quotes and bookings.',
+            badge: 'Website under construction',
+            mainNavLabel: 'Main navigation',
+            navHome: 'Home',
+            navContact: 'Contact',
+            langNavLabel: 'Language selection',
+            themeToLight: 'Switch to light mode',
+            themeToDark: 'Switch to dark mode',
+            heroTitleAccent: 'Professional',
+            heroTitleRest: 'cleaning',
+            heroSubtitle:
+              'Our new website is currently in production. For quotes and bookings, you can reach us directly through the channels below.',
+            heroCta: 'Get in touch',
+            tile1Title: 'Residential',
+            tile1Sub: 'Homes & apartments',
+            tile2Title: 'Office & Commercial',
+            tile2Sub: 'Clinics & workspaces',
+            tile3Title: 'End-of-tenancy',
+            tile3Sub: 'Move-out handover',
+            contactHeading: 'Direct contact',
+            contactNote: 'Reply on request · DE / PT / EN',
+            locationValue: 'Gsteigwiler, Switzerland',
+            servicesHeading: 'Services',
+            service1Title: 'Residential cleaning',
+            service2Title: 'Office & commercial cleaning',
+            service3Title: 'End-of-tenancy cleaning',
+            socialNavLabel: 'Social media',
+            footerCopy: '© 2026 Mendes Reinigung – Cleaning Service. All rights reserved.',
+          },
+        };
+
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll('.lang-btn');
+        var i18nNodes = document.querySelectorAll('[data-i18n]');
+        var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+        var altNodes = document.querySelectorAll('[data-i18n-alt]');
+        var metaDesc = document.querySelector('meta[name="description"]');
+        var ogTitle = document.querySelector('meta[property="og:title"]');
+        var ogDesc = document.querySelector('meta[property="og:description"]');
+        var metaThemeColor = document.getElementById('meta-theme-color');
+        var themeToggle = document.getElementById('theme-toggle');
+
+        var currentLang = 'de';
+
+        function updateThemeLabel() {
+          var dict = translations[currentLang] || translations.de;
+          var isDark = root.classList.contains('dark');
+          themeToggle.setAttribute('aria-label', isDark ? dict.themeToLight : dict.themeToDark);
+          themeToggle.setAttribute('aria-pressed', String(!isDark));
+          if (metaThemeColor) {
+            metaThemeColor.setAttribute('content', isDark ? '#050910' : '#FFFFFF');
+          }
+        }
+
+        function setTheme(mode) {
+          if (mode === 'light') {
+            root.classList.remove('dark');
+          } else {
+            root.classList.add('dark');
+          }
+          updateThemeLabel();
+          try {
+            localStorage.setItem('mendes_theme', mode === 'light' ? 'light' : 'dark');
+          } catch (e) {}
+        }
+
+        function setLanguage(lang) {
+          var activeLang = translations[lang] ? lang : 'de';
+          var dict = translations[activeLang];
+          currentLang = activeLang;
+
+          root.setAttribute('lang', activeLang);
+          document.title = dict.pageTitle;
+          if (metaDesc) metaDesc.setAttribute('content', dict.metaDescription);
+          if (ogTitle) ogTitle.setAttribute('content', 'Mendes Reinigung – Cleaning Service');
+          if (ogDesc) ogDesc.setAttribute('content', dict.metaDescription);
+
+          i18nNodes.forEach(function (node) {
+            var key = node.getAttribute('data-i18n');
+            if (dict[key]) node.textContent = dict[key];
+          });
+
+          ariaNodes.forEach(function (node) {
+            var key = node.getAttribute('data-i18n-aria');
+            if (dict[key]) node.setAttribute('aria-label', dict[key]);
+          });
+
+          altNodes.forEach(function (node) {
+            var key = node.getAttribute('data-i18n-alt');
+            if (dict[key]) node.setAttribute('alt', dict[key]);
+          });
+
+          buttons.forEach(function (btn) {
+            var isSelected = btn.getAttribute('data-lang') === activeLang;
+            btn.setAttribute('aria-pressed', String(isSelected));
+            if (isSelected) {
+              btn.classList.add(
+                'bg-navy',
+                'text-white',
+                'dark:bg-electric/20',
+                'dark:text-white',
+                'dark:shadow-[inset_0_0_0_1px_rgba(0,168,255,0.45)]'
+              );
+              btn.classList.remove(
+                'text-slate-600',
+                'hover:text-navy',
+                'dark:text-[#94A3B8]',
+                'dark:hover:text-white'
+              );
+            } else {
+              btn.classList.remove(
+                'bg-navy',
+                'text-white',
+                'dark:bg-electric/20',
+                'dark:text-white',
+                'dark:shadow-[inset_0_0_0_1px_rgba(0,168,255,0.45)]'
+              );
+              btn.classList.add(
+                'text-slate-600',
+                'hover:text-navy',
+                'dark:text-[#94A3B8]',
+                'dark:hover:text-white'
+              );
+            }
+          });
+
+          updateThemeLabel();
+
+          try {
+            localStorage.setItem('mendes_lang', activeLang);
+          } catch (e) {}
+        }
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setLanguage(btn.getAttribute('data-lang'));
+          });
+        });
+
+        themeToggle.addEventListener('click', function () {
+          setTheme(root.classList.contains('dark') ? 'light' : 'dark');
+        });
+
+        var initialLang = 'de';
+        try {
+          var savedLang = localStorage.getItem('mendes_lang');
+          if (savedLang && translations[savedLang]) initialLang = savedLang;
+        } catch (e) {}
+        setLanguage(initialLang);
+
+        /* =====================================================================
+           Showcase circular interativo do Hero (ligado aos 3 cartões de serviço)
+           ===================================================================== */
+        var slides = document.querySelectorAll('.hero-slide');
+        var heroTabs = document.querySelectorAll('.hero-tab');
+        var heroDots = document.querySelectorAll('.hero-dot');
+        var activeSlide = 0;
+
+        function setHeroSlide(index) {
+          activeSlide = index;
+          slides.forEach(function (img, i) {
+            img.classList.toggle('is-active', i === index);
+          });
+          heroTabs.forEach(function (tab, i) {
+            var selected = i === index;
+            tab.setAttribute('aria-selected', String(selected));
+            if (selected) {
+              tab.classList.add(
+                'bg-[#B8F2FA]/75',
+                'border-[#18B7CB]/25',
+                'dark:bg-[#0D1E30]/90',
+                'dark:border-electric/35'
+              );
+              tab.classList.remove(
+                'bg-[#DDF7FC]/80',
+                'border-transparent',
+                'dark:bg-[#0A1522]/85',
+                'dark:border-white/[0.1]'
+              );
+              var iconWrap = tab.querySelector('span');
+              if (iconWrap) {
+                iconWrap.classList.add('dark:text-electric');
+                iconWrap.classList.remove('dark:text-[#CBD5E1]');
+              }
+            } else {
+              tab.classList.remove(
+                'bg-[#B8F2FA]/75',
+                'border-[#18B7CB]/25',
+                'dark:bg-[#0D1E30]/90',
+                'dark:border-electric/35'
+              );
+              tab.classList.add(
+                'bg-[#DDF7FC]/80',
+                'border-transparent',
+                'dark:bg-[#0A1522]/85',
+                'dark:border-white/[0.1]'
+              );
+              var iconWrapIdle = tab.querySelector('span');
+              if (iconWrapIdle) {
+                iconWrapIdle.classList.remove('dark:text-electric');
+                iconWrapIdle.classList.add('dark:text-[#CBD5E1]');
+              }
+            }
+          });
+          heroDots.forEach(function (dot, i) {
+            var selected = i === index;
+            if (selected) {
+              dot.classList.add('w-7', 'bg-navy', 'dark:bg-electric');
+              dot.classList.remove('w-2.5', 'bg-navy/25', 'hover:bg-navy/50', 'dark:bg-white/25', 'dark:hover:bg-white/50');
+            } else {
+              dot.classList.remove('w-7', 'bg-navy', 'dark:bg-electric');
+              dot.classList.add('w-2.5', 'bg-navy/25', 'hover:bg-navy/50', 'dark:bg-white/25', 'dark:hover:bg-white/50');
+            }
+          });
+        }
+
+        heroTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            setHeroSlide(Number(tab.getAttribute('data-hero-service')));
+          });
+        });
+
+        heroDots.forEach(function (dot) {
+          dot.addEventListener('click', function () {
+            setHeroSlide(Number(dot.getAttribute('data-hero-dot')));
+          });
+        });
+
+        /* =====================================================================
+           Reveal suave das secções ao fazer scroll
+           ===================================================================== */
+        var prefersReduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var revealNodes = document.querySelectorAll('.reveal');
+
+        if (!prefersReduced && 'IntersectionObserver' in window) {
+          root.classList.add('reveal-ready');
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12 }
+          );
+          revealNodes.forEach(function (el) {
+            observer.observe(el);
+          });
+        } else {
+          revealNodes.forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        }
+
+        /* =====================================================================
+           Fundo interativo animado (bolhas frescas, brilhos e ondas ao clicar)
+           + ligeiro parallax nas ondas e estrelas ao mover o rato
+           ===================================================================== */
+        var canvas = document.getElementById('bg-canvas');
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        var parallaxNodes = document.querySelectorAll('.parallax-layer');
+
+        var width = window.innerWidth;
+        var height = window.innerHeight;
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+        function resizeCanvas() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        var pointer = { x: width * 0.65, y: height * 0.42, active: false };
+        var smoothPointer = { x: 0, y: 0 };
+        var ripples = [];
+        var particles = [];
+
+        var targetCount = width < 640 ? 20 : 38;
+        function createParticle(fromBurst) {
+          var isSpark = Math.random() < 0.24;
+          var isEmerald = Math.random() < 0.28;
+          var originX = fromBurst ? width * (0.48 + Math.random() * 0.25) : Math.random() * width;
+          var originY = fromBurst ? height * (0.35 + Math.random() * 0.2) : Math.random() * height;
+          var angle = Math.random() * Math.PI * 2;
+          var burstSpeed = fromBurst ? 1.4 + Math.random() * 3.2 : 0;
+
+          return {
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * burstSpeed + (Math.random() - 0.5) * 0.25,
+            vy: Math.sin(angle) * burstSpeed - (0.14 + Math.random() * 0.34),
+            r: isSpark ? 3.5 + Math.random() * 4.5 : 4 + Math.random() * 14,
+            baseAlpha: isSpark ? 0.28 + Math.random() * 0.26 : 0.08 + Math.random() * 0.14,
+            alpha: fromBurst ? 0 : 0.14,
+            isSpark: isSpark,
+            isEmerald: isEmerald,
+            phase: Math.random() * Math.PI * 2,
+          };
+        }
+
+        for (var i = 0; i < targetCount; i++) {
+          particles.push(createParticle(!prefersReduced));
+        }
+
+        function drawSparkle(x, y, size, color, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(0, -size);
+          ctx.quadraticCurveTo(size * 0.18, -size * 0.18, size, 0);
+          ctx.quadraticCurveTo(size * 0.18, size * 0.18, 0, size);
+          ctx.quadraticCurveTo(-size * 0.18, size * 0.18, -size, 0);
+          ctx.quadraticCurveTo(-size * 0.18, -size * 0.18, 0, -size);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function renderFrame(time) {
+          ctx.clearRect(0, 0, width, height);
+          var isDark = root.classList.contains('dark');
+
+          /* Ondas de clique subtis */
+          for (var r = ripples.length - 1; r >= 0; r--) {
+            var rip = ripples[r];
+            rip.radius += 2.6;
+            rip.alpha *= 0.965;
+            if (rip.alpha < 0.01 || rip.radius > 240) {
+              ripples.splice(r, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
+            ctx.strokeStyle = isDark
+              ? 'rgba(0, 168, 255, ' + rip.alpha.toFixed(3) + ')'
+              : 'rgba(24, 183, 203, ' + (rip.alpha * 1.15).toFixed(3) + ')';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          /* Partículas: bolhas translúcidas de limpeza & micro-estrelas */
+          for (var p = 0; p < particles.length; p++) {
+            var pt = particles[p];
+
+            if (!prefersReduced) {
+              /* Atrito suave após o efeito de entrada */
+              pt.vx *= 0.985;
+              if (pt.vy > -0.14) pt.vy -= 0.004;
+              if (pt.vy < -0.58) pt.vy *= 0.98;
+
+              /* Repulsão suave ao aproximar o rato */
+              if (pointer.active) {
+                var dx = pt.x - pointer.x;
+                var dy = pt.y - pointer.y;
+                var distSq = dx * dx + dy * dy;
+                var maxDist = 145;
+                if (distSq < maxDist * maxDist && distSq > 1) {
+                  var dist = Math.sqrt(distSq);
+                  var force = (1 - dist / maxDist) * 0.28;
+                  pt.vx += (dx / dist) * force;
+                  pt.vy += (dy / dist) * force;
+                }
+              }
+
+              pt.x += pt.vx + Math.sin(time * 0.0008 + pt.phase) * 0.16;
+              pt.y += pt.vy;
+
+              if (pt.y < -40) {
+                pt.y = height + 24;
+                pt.x = Math.random() * width;
+                pt.vy = -(0.16 + Math.random() * 0.34);
+              }
+              if (pt.x < -40) pt.x = width + 30;
+              if (pt.x > width + 40) pt.x = -30;
+              if (pt.alpha < pt.baseAlpha) pt.alpha += 0.008;
+            } else {
+              pt.alpha = pt.baseAlpha;
+            }
+
+            var pulse = prefersReduced ? 1 : 0.85 + 0.15 * Math.sin(time * 0.0018 + pt.phase);
+            var drawAlpha = Math.min(pt.alpha * pulse, isDark ? 0.55 : 0.42);
+            var blueColor = isDark ? '#00A8FF' : '#18B7CB';
+            var greenColor = isDark ? '#39D353' : '#16A34A';
+            var color = pt.isEmerald ? greenColor : blueColor;
+
+            if (pt.isSpark) {
+              drawSparkle(pt.x, pt.y, pt.r, color, drawAlpha);
+            } else {
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+              ctx.fillStyle = pt.isEmerald
+                ? isDark
+                  ? 'rgba(57, 211, 83, ' + (drawAlpha * 0.32).toFixed(3) + ')'
+                  : 'rgba(22, 163, 74, ' + (drawAlpha * 0.2).toFixed(3) + ')'
+                : isDark
+                  ? 'rgba(0, 168, 255, ' + (drawAlpha * 0.35).toFixed(3) + ')'
+                  : 'rgba(34, 199, 214, ' + (drawAlpha * 0.26).toFixed(3) + ')';
+              ctx.fill();
+              ctx.lineWidth = 1;
+              ctx.strokeStyle = pt.isEmerald
+                ? isDark
+                  ? 'rgba(57, 211, 83, ' + (drawAlpha * 0.72).toFixed(3) + ')'
+                  : 'rgba(22, 163, 74, ' + (drawAlpha * 0.42).toFixed(3) + ')'
+                : isDark
+                  ? 'rgba(120, 215, 255, ' + (drawAlpha * 0.7).toFixed(3) + ')'
+                  : 'rgba(24, 183, 203, ' + (drawAlpha * 0.45).toFixed(3) + ')';
+              ctx.stroke();
+
+              /* Reflexo subtil de bolha limpa */
+              ctx.beginPath();
+              ctx.arc(pt.x - pt.r * 0.3, pt.y - pt.r * 0.3, Math.max(1.1, pt.r * 0.16), 0, Math.PI * 2);
+              ctx.fillStyle = isDark
+                ? 'rgba(255, 255, 255, ' + (drawAlpha * 0.55).toFixed(3) + ')'
+                : 'rgba(255, 255, 255, ' + (drawAlpha * 0.9).toFixed(3) + ')';
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+        }
+
+        /* Onda inaugural de boas-vindas ao carregar a página */
+        if (!prefersReduced) {
+          setTimeout(function () {
+            ripples.push({ x: width * 0.66, y: height * 0.44, radius: 16, alpha: 0.34 });
+          }, 180);
+          setTimeout(function () {
+            ripples.push({ x: width * 0.66, y: height * 0.44, radius: 10, alpha: 0.24 });
+          }, 520);
+        }
+
+        window.addEventListener(
+          'pointermove',
+          function (e) {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+
+            if (!prefersReduced) {
+              var nx = e.clientX / Math.max(width, 1) - 0.5;
+              var ny = e.clientY / Math.max(height, 1) - 0.5;
+              smoothPointer.x = nx;
+              smoothPointer.y = ny;
+              parallaxNodes.forEach(function (node) {
+                var strength = Number(node.getAttribute('data-parallax') || 12);
+                node.style.transform =
+                  'translate3d(' +
+                  (nx * strength).toFixed(1) +
+                  'px, ' +
+                  (ny * strength).toFixed(1) +
+                  'px, 0)';
+              });
+            }
+          },
+          { passive: true }
+        );
+
+        document.addEventListener('pointerleave', function () {
+          pointer.active = false;
+        });
+
+        window.addEventListener(
+          'pointerdown',
+          function (e) {
+            if (prefersReduced) return;
+            ripples.push({ x: e.clientX, y: e.clientY, radius: 8, alpha: 0.34 });
+            /* Impulsiona suavemente partículas próximas ao ponto do clique */
+            for (var p = 0; p < particles.length; p++) {
+              var pt = particles[p];
+              var dx = pt.x - e.clientX;
+              var dy = pt.y - e.clientY;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 180 && dist > 1) {
+                var push = (1 - dist / 180) * 1.4;
+                pt.vx += (dx / dist) * push;
+                pt.vy += (dy / dist) * push;
+              }
+            }
+          },
+          { passive: true }
+        );
+
+        if (prefersReduced) {
+          renderFrame(0);
+          themeToggle.addEventListener('click', function () {
+            requestAnimationFrame(function () {
+              renderFrame(0);
+            });
+          });
+          return;
+        }
+
+        var rafId = null;
+        function loop(t) {
+          renderFrame(t);
+          rafId = requestAnimationFrame(loop);
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+          } else if (rafId === null) {
+            rafId = requestAnimationFrame(loop);
+          }
+        });
+
+        rafId = requestAnimationFrame(loop);
+      })();
+    </script>
+  </body>
+</html>

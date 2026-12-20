@@ -1,0 +1,6 @@
+{
+  "name": "Mendes Reinigung – Cleaning Service",
+  "description": "Multilingual under-construction landing page for Mendes Reinigung – Cleaning Service in Switzerland (DE / PT / EN).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
