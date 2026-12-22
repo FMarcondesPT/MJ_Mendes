@@ -6,12 +6,12 @@
     <title>Mendes Reinigung – Cleaning Service | Website im Aufbau</title>
     <meta
       name="description"
-      content="Professionelle Reinigung in Gsteigwiler und der Schweiz. Unser neuer Webauftritt entsteht gerade – für Anfragen und Offerten erreichen Sie uns direkt."
+      content="Professionelle Reinigung in Interlaken und der Schweiz. Unser neuer Webauftritt entsteht gerade – für Anfragen und Offerten erreichen Sie uns direkt."
     />
     <meta property="og:title" content="Mendes Reinigung – Cleaning Service" />
     <meta
       property="og:description"
-      content="Professionelle Reinigung in Gsteigwiler und der Schweiz. Für Anfragen und Offerten erreichen Sie uns direkt über unsere Kontaktkanäle."
+      content="Professionelle Reinigung in Interlaken und der Schweiz. Für Anfragen und Offerten erreichen Sie uns direkt über unsere Kontaktkanäle."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -265,6 +265,15 @@
         transform: scale(1);
       }
 
+      /* Garante preenchimento total do círculo na foto de hotelaria (evita borda branca nos cantos) */
+      .hero-slide.hero-slide-hotel {
+        transform: scale(1.09);
+      }
+
+      .hero-slide.hero-slide-hotel.is-active {
+        transform: scale(1.05);
+      }
+
       /* Halo radial subtil no modo escuro */
       .dark .hero-circle-glow {
         background:
@@ -336,7 +345,7 @@
     <header
       class="relative z-30 w-full border-b border-black/[0.06] dark:border-white/[0.08] bg-white/85 dark:bg-[#050910]/85 backdrop-blur-md transition-colors duration-200"
     >
-      <div class="site-header-inner w-full max-w-6xl mx-auto px-5 sm:px-8 h-[132px] sm:h-[172px] flex items-center justify-between gap-4 sm:gap-8">
+      <div class="site-header-inner w-full max-w-6xl mx-auto px-3 sm:px-8 h-[132px] sm:h-[172px] flex items-center justify-between gap-2 sm:gap-8">
         <!-- Zona 1: Logótipo Mendes Reinigung -->
         <a
           href="#top"
@@ -377,8 +386,8 @@
           </a>
         </nav>
 
-        <!-- Zona 3: Seletor de idioma DE | PT | EN + Alternância Dark / Light -->
-        <div class="flex items-center gap-2 shrink-0">
+        <!-- Zona 3: Seletor de idioma DE | PT | EN | FR | IT + Alternância Dark / Light -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <nav
             aria-label="Sprachauswahl"
             data-i18n-aria="langNavLabel"
@@ -388,7 +397,7 @@
               type="button"
               data-lang="de"
               aria-pressed="true"
-              class="lang-btn min-w-[34px] sm:min-w-[36px] h-8 px-2 rounded-md text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+              class="lang-btn min-w-[30px] sm:min-w-[36px] h-8 px-1.5 sm:px-2 rounded-md text-[11px] sm:text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
             >
               DE
             </button>
@@ -396,7 +405,7 @@
               type="button"
               data-lang="pt"
               aria-pressed="false"
-              class="lang-btn min-w-[34px] sm:min-w-[36px] h-8 px-2 rounded-md text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+              class="lang-btn min-w-[30px] sm:min-w-[36px] h-8 px-1.5 sm:px-2 rounded-md text-[11px] sm:text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
             >
               PT
             </button>
@@ -404,9 +413,25 @@
               type="button"
               data-lang="en"
               aria-pressed="false"
-              class="lang-btn min-w-[34px] sm:min-w-[36px] h-8 px-2 rounded-md text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+              class="lang-btn min-w-[30px] sm:min-w-[36px] h-8 px-1.5 sm:px-2 rounded-md text-[11px] sm:text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
             >
               EN
+            </button>
+            <button
+              type="button"
+              data-lang="fr"
+              aria-pressed="false"
+              class="lang-btn min-w-[30px] sm:min-w-[36px] h-8 px-1.5 sm:px-2 rounded-md text-[11px] sm:text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+            >
+              FR
+            </button>
+            <button
+              type="button"
+              data-lang="it"
+              aria-pressed="false"
+              class="lang-btn min-w-[30px] sm:min-w-[36px] h-8 px-1.5 sm:px-2 rounded-md text-[11px] sm:text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+            >
+              IT
             </button>
           </nav>
 
@@ -415,7 +440,7 @@
             id="theme-toggle"
             aria-label="Helles Design aktivieren"
             title="Helles / Dunkles Design"
-            class="flex items-center justify-center w-10 h-10 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#F4F7FA] dark:bg-[#0B111C] text-slate-700 dark:text-[#CBD5E1] hover:border-electric-light/40 dark:hover:border-electric/45 hover:text-navy dark:hover:text-white transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+            class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#F4F7FA] dark:bg-[#0B111C] text-slate-700 dark:text-[#CBD5E1] hover:border-electric-light/40 dark:hover:border-electric/45 hover:text-navy dark:hover:text-white transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
           >
             <svg class="hidden dark:block w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
@@ -505,11 +530,11 @@
             <!-- Coluna esquerda: Headline, subtítulo, 3 serviços rápidos e CTA principal -->
             <div class="lg:col-span-6 flex flex-col items-start text-left">
               <!-- Indicação discreta sem cápsula/pill -->
-              <div class="anim-rise anim-d1 inline-flex items-center gap-2.5 text-[13px] font-medium text-slate-600 dark:text-[#CBD5E1]">
-                <span aria-hidden="true" class="inline-block w-5 h-[2.5px] rounded-full bg-gradient-to-r from-electric-light to-emeraldbrand-light dark:from-electric dark:to-emeraldbrand"></span>
+              <div class="anim-rise anim-d1 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-medium text-slate-600 dark:text-[#CBD5E1]">
+                <span aria-hidden="true" class="inline-block w-5 h-[2.5px] rounded-full bg-gradient-to-r from-electric-light to-emeraldbrand-light dark:from-electric dark:to-emeraldbrand shrink-0"></span>
                 <span data-i18n="badge">Website im Aufbau</span>
                 <span aria-hidden="true" class="text-black/20 dark:text-white/25">·</span>
-                <span data-i18n="locationValue">Gsteigwiler, Schweiz</span>
+                <span data-i18n="locationValue">Blumenstrasse 7 - 3800 Interlaken - Schweiz</span>
               </div>
 
               <!-- Título principal com destaque cromático no primeiro termo -->
@@ -528,42 +553,89 @@
                 Unser neuer Webauftritt entsteht gerade. Für Offerten und Termine erreichen Sie uns jederzeit direkt über die folgenden Kanäle.
               </p>
 
-              <!-- 3 Cartões compactos de serviço inspirados na referência (interativos: trocam a foto circular) -->
+              <!-- 5 Cartões compactos de serviço (interativos: trocam a foto circular) -->
               <div
                 role="tablist"
                 aria-label="Leistungsübersicht"
                 data-i18n-aria="servicesHeading"
-                class="anim-rise anim-d4 mt-9 sm:mt-10 w-full max-w-[500px] grid grid-cols-3 gap-2.5 sm:gap-3.5"
+                class="anim-rise anim-d4 mt-8 sm:mt-9 pt-5 w-full max-w-[560px] grid grid-cols-2 sm:grid-cols-6 gap-x-2.5 sm:gap-x-3.5 gap-y-8"
               >
-                <!-- Tile 1: Residencial -->
+                <!-- Tile 1: Ferienwohnungen & Airbnb -->
                 <button
                   type="button"
                   role="tab"
                   aria-selected="true"
                   data-hero-service="0"
-                  class="hero-tab service-tile relative flex flex-col items-center justify-start text-center pt-8 pb-4 px-2 sm:px-3 rounded-2xl bg-[#B8F2FA]/75 hover:bg-[#9FEBF7]/85 border border-[#18B7CB]/25 dark:bg-[#0D1E30]/90 dark:hover:bg-[#112840] dark:border-electric/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+                  class="hero-tab service-tile col-span-2 sm:col-span-3 relative flex flex-col items-center justify-start text-center pt-8 pb-4 px-3.5 rounded-2xl bg-[#B8F2FA]/75 hover:bg-[#9FEBF7]/85 border border-[#18B7CB]/25 dark:bg-[#0D1E30]/90 dark:hover:bg-[#112840] dark:border-electric/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
                 >
                   <span class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white border-2 border-white dark:bg-[#0A2540] dark:text-electric dark:border-[#050910] shadow-sm">
                     <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                      <polyline points="9 22 9 12 15 12 15 22" />
+                      <circle cx="7.5" cy="15.5" r="5.5" />
+                      <path d="m21 2-9.6 9.6" />
+                      <path d="m15.5 7.5 3 3L22 7l-3-3" />
                     </svg>
                   </span>
                   <span data-i18n="tile1Title" class="text-[12.5px] sm:text-[13px] font-bold leading-tight text-navy dark:text-white">
-                    Wohnung &amp; Haus
+                    Ferienwohnungen &amp; Airbnb
                   </span>
-                  <span data-i18n="tile1Sub" class="mt-1 text-[11px] leading-snug text-slate-700/85 dark:text-[#9CB0C9] hidden sm:block">
-                    Unterhalt &amp; Grundreinigung
+                  <span data-i18n="tile1Sub" class="mt-1 text-[11px] leading-snug text-slate-700/85 dark:text-[#9CB0C9]">
+                    Reinigung, Wäschewechsel &amp; Gästevorbereitung
                   </span>
                 </button>
 
-                <!-- Tile 2: Escritórios -->
+                <!-- Tile 2: Hotels & Gastgewerbe -->
                 <button
                   type="button"
                   role="tab"
                   aria-selected="false"
                   data-hero-service="1"
-                  class="hero-tab service-tile relative flex flex-col items-center justify-start text-center pt-8 pb-4 px-2 sm:px-3 rounded-2xl bg-[#DDF7FC]/80 hover:bg-[#B8F2FA]/85 border border-transparent dark:bg-[#0A1522]/85 dark:hover:bg-[#112840] dark:border-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+                  class="hero-tab service-tile col-span-2 sm:col-span-3 relative flex flex-col items-center justify-start text-center pt-8 pb-4 px-3.5 rounded-2xl bg-[#DDF7FC]/80 hover:bg-[#B8F2FA]/85 border border-transparent dark:bg-[#0A1522]/85 dark:hover:bg-[#112840] dark:border-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+                >
+                  <span class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white border-2 border-white dark:bg-[#0E1E30] dark:text-[#CBD5E1] dark:border-[#050910] shadow-sm">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
+                      <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+                      <path d="M12 4v6" />
+                      <path d="M2 18h20" />
+                    </svg>
+                  </span>
+                  <span data-i18n="tile2Title" class="text-[12.5px] sm:text-[13px] font-bold leading-tight text-navy dark:text-white">
+                    Hotels &amp; Gastgewerbe
+                  </span>
+                  <span data-i18n="tile2Sub" class="mt-1 text-[11px] leading-snug text-slate-700/85 dark:text-[#9CB0C9]">
+                    Zimmerreinigung &amp; Housekeeping
+                  </span>
+                </button>
+
+                <!-- Tile 3: Wohnung & Haus -->
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-hero-service="2"
+                  class="hero-tab service-tile col-span-1 sm:col-span-2 relative flex flex-col items-center justify-start text-center pt-8 pb-4 px-2.5 sm:px-3 rounded-2xl bg-[#DDF7FC]/80 hover:bg-[#B8F2FA]/85 border border-transparent dark:bg-[#0A1522]/85 dark:hover:bg-[#112840] dark:border-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+                >
+                  <span class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white border-2 border-white dark:bg-[#0E1E30] dark:text-[#CBD5E1] dark:border-[#050910] shadow-sm">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                      <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                  </span>
+                  <span data-i18n="tile3Title" class="text-[12.5px] sm:text-[13px] font-bold leading-tight text-navy dark:text-white">
+                    Wohnung &amp; Haus
+                  </span>
+                  <span data-i18n="tile3Sub" class="mt-1 text-[11px] leading-snug text-slate-700/85 dark:text-[#9CB0C9] hidden sm:block">
+                    Unterhalt &amp; Grundreinigung
+                  </span>
+                </button>
+
+                <!-- Tile 4: Büro & Gewerbe -->
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-hero-service="3"
+                  class="hero-tab service-tile col-span-1 sm:col-span-2 relative flex flex-col items-center justify-start text-center pt-8 pb-4 px-2.5 sm:px-3 rounded-2xl bg-[#DDF7FC]/80 hover:bg-[#B8F2FA]/85 border border-transparent dark:bg-[#0A1522]/85 dark:hover:bg-[#112840] dark:border-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
                 >
                   <span class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white border-2 border-white dark:bg-[#0E1E30] dark:text-[#CBD5E1] dark:border-[#050910] shadow-sm">
                     <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -572,21 +644,21 @@
                       <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01" />
                     </svg>
                   </span>
-                  <span data-i18n="tile2Title" class="text-[12.5px] sm:text-[13px] font-bold leading-tight text-navy dark:text-white">
+                  <span data-i18n="tile4Title" class="text-[12.5px] sm:text-[13px] font-bold leading-tight text-navy dark:text-white">
                     Büro &amp; Gewerbe
                   </span>
-                  <span data-i18n="tile2Sub" class="mt-1 text-[11px] leading-snug text-slate-700/85 dark:text-[#9CB0C9] hidden sm:block">
+                  <span data-i18n="tile4Sub" class="mt-1 text-[11px] leading-snug text-slate-700/85 dark:text-[#9CB0C9] hidden sm:block">
                     Praxen &amp; Geschäftsräume
                   </span>
                 </button>
 
-                <!-- Tile 3: Fim de arrendamento -->
+                <!-- Tile 5: Umzug & Übergabe -->
                 <button
                   type="button"
                   role="tab"
                   aria-selected="false"
-                  data-hero-service="2"
-                  class="hero-tab service-tile relative flex flex-col items-center justify-start text-center pt-8 pb-4 px-2 sm:px-3 rounded-2xl bg-[#DDF7FC]/80 hover:bg-[#B8F2FA]/85 border border-transparent dark:bg-[#0A1522]/85 dark:hover:bg-[#112840] dark:border-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+                  data-hero-service="4"
+                  class="hero-tab service-tile col-span-2 sm:col-span-2 relative flex flex-col items-center justify-start text-center pt-8 pb-4 px-2.5 sm:px-3 rounded-2xl bg-[#DDF7FC]/80 hover:bg-[#B8F2FA]/85 border border-transparent dark:bg-[#0A1522]/85 dark:hover:bg-[#112840] dark:border-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
                 >
                   <span class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white border-2 border-white dark:bg-[#0E1E30] dark:text-[#CBD5E1] dark:border-[#050910] shadow-sm">
                     <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -594,10 +666,10 @@
                       <path d="m9 12 2 2 4-4" />
                     </svg>
                   </span>
-                  <span data-i18n="tile3Title" class="text-[12.5px] sm:text-[13px] font-bold leading-tight text-navy dark:text-white">
+                  <span data-i18n="tile5Title" class="text-[12.5px] sm:text-[13px] font-bold leading-tight text-navy dark:text-white">
                     Umzug &amp; Übergabe
                   </span>
-                  <span data-i18n="tile3Sub" class="mt-1 text-[11px] leading-snug text-slate-700/85 dark:text-[#9CB0C9] hidden sm:block">
+                  <span data-i18n="tile5Sub" class="mt-1 text-[11px] leading-snug text-slate-700/85 dark:text-[#9CB0C9] hidden sm:block">
                     Gründliche Endreinigung
                   </span>
                 </button>
@@ -684,23 +756,42 @@
                     </div>
 
                     <img
+                      src="fotos/ferienwohnungen.jpg"
+                      alt="Ferienwohnungen & Airbnb Reinigung"
+                      data-i18n-alt="service1Title"
+                      referrerpolicy="no-referrer"
+                      class="hero-slide is-active"
+                      onerror="this.style.opacity='0';"
+                    />
+                    <img
+                      src="fotos/hotels.jpg"
+                      alt="Hotels & Gastgewerbe Reinigung"
+                      data-i18n-alt="service2Title"
+                      referrerpolicy="no-referrer"
+                      class="hero-slide hero-slide-hotel"
+                      onerror="this.style.opacity='0';"
+                    />
+                    <img
                       src="fotos/residencial.jpg"
                       alt="Wohnungs- und Hausreinigung"
-                      data-i18n-alt="service1Title"
-                      class="hero-slide is-active"
+                      data-i18n-alt="service3Title"
+                      referrerpolicy="no-referrer"
+                      class="hero-slide"
                       onerror="this.style.opacity='0';"
                     />
                     <img
                       src="fotos/escritorios.jpg"
                       alt="Büro- und Gewerbereinigung"
-                      data-i18n-alt="service2Title"
+                      data-i18n-alt="service4Title"
+                      referrerpolicy="no-referrer"
                       class="hero-slide"
                       onerror="this.style.opacity='0';"
                     />
                     <img
                       src="fotos/fim-arrendamento.jpg"
                       alt="Umzugs- und Endreinigung"
-                      data-i18n-alt="service3Title"
+                      data-i18n-alt="service5Title"
+                      referrerpolicy="no-referrer"
                       class="hero-slide"
                       onerror="this.style.opacity='0';"
                     />
@@ -708,27 +799,41 @@
                 </div>
               </div>
 
-              <!-- Indicadores discretos sincronizados com os 3 serviços -->
+              <!-- Indicadores discretos sincronizados com os 5 serviços -->
               <div class="mt-5 flex items-center justify-center gap-2 lg:w-[450px] xl:w-[485px]" aria-label="Foto wechseln">
                 <button
                   type="button"
                   data-hero-dot="0"
-                  aria-label="Wohnungs- & Hausreinigung"
+                  aria-label="Ferienwohnungen & Airbnb Reinigung"
                   data-i18n-aria="service1Title"
                   class="hero-dot h-2 w-7 rounded-full bg-navy dark:bg-electric transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
                 ></button>
                 <button
                   type="button"
                   data-hero-dot="1"
-                  aria-label="Büro- & Gewerbereinigung"
+                  aria-label="Hotels & Gastgewerbe Reinigung"
                   data-i18n-aria="service2Title"
                   class="hero-dot h-2 w-2.5 rounded-full bg-navy/25 hover:bg-navy/50 dark:bg-white/25 dark:hover:bg-white/50 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
                 ></button>
                 <button
                   type="button"
                   data-hero-dot="2"
-                  aria-label="Umzugs- & Endreinigung"
+                  aria-label="Wohnungs- & Hausreinigung"
                   data-i18n-aria="service3Title"
+                  class="hero-dot h-2 w-2.5 rounded-full bg-navy/25 hover:bg-navy/50 dark:bg-white/25 dark:hover:bg-white/50 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+                ></button>
+                <button
+                  type="button"
+                  data-hero-dot="3"
+                  aria-label="Büro- & Gewerbereinigung"
+                  data-i18n-aria="service4Title"
+                  class="hero-dot h-2 w-2.5 rounded-full bg-navy/25 hover:bg-navy/50 dark:bg-white/25 dark:hover:bg-white/50 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+                ></button>
+                <button
+                  type="button"
+                  data-hero-dot="4"
+                  aria-label="Umzugs- & Endreinigung"
+                  data-i18n-aria="service5Title"
                   class="hero-dot h-2 w-2.5 rounded-full bg-navy/25 hover:bg-navy/50 dark:bg-white/25 dark:hover:bg-white/50 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
                 ></button>
               </div>
@@ -753,7 +858,7 @@
               Direktkontakt
             </h2>
             <p data-i18n="contactNote" class="mt-2 text-sm text-slate-600 dark:text-[#94A3B8]">
-              Antwort auf Anfrage · DE / PT / EN
+              Antwort auf Anfrage · DE / PT / EN / FR / IT
             </p>
           </div>
 
@@ -856,18 +961,18 @@
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
-                <span data-i18n="locationValue">Gsteigwiler, Schweiz</span>
+                <span data-i18n="locationValue">Blumenstrasse 7 - 3800 Interlaken - Schweiz</span>
               </div>
             </div>
 
             <!-- =================================================================
-                 EDITAR AQUI: REDES SOCIAIS (posicionadas logo abaixo dos contactos)
-                 Instagram já configurado; substitua Facebook e LinkedIn pelos perfis oficiais.
+                 EDITAR AQUI: REDES SOCIAIS (posicionado logo abaixo dos contactos)
+                 Apenas Instagram ativo.
                  ================================================================= -->
             <nav
               aria-label="Soziale Medien"
               data-i18n-aria="socialNavLabel"
-              class="mt-6 flex items-center justify-center gap-2.5"
+              class="mt-6 flex items-center justify-center"
             >
               <!-- Instagram -->
               <a
@@ -882,36 +987,6 @@
                   <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
-              </a>
-
-              <!-- Facebook -->
-              <a
-                href="https://facebook.com/sua-pagina"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                title="Facebook"
-                class="flex items-center justify-center w-10 h-10 rounded-xl border border-black/[0.08] dark:border-white/[0.11] bg-white dark:bg-[#0B121E] text-slate-600 dark:text-[#A3B2C6] hover:text-electric-light dark:hover:text-electric hover:border-electric-light/45 dark:hover:border-electric/50 transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
-              >
-                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </a>
-
-              <!-- LinkedIn -->
-              <a
-                href="https://linkedin.com/company/sua-empresa"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-                class="flex items-center justify-center w-10 h-10 rounded-xl border border-black/[0.08] dark:border-white/[0.11] bg-white dark:bg-[#0B121E] text-slate-600 dark:text-[#A3B2C6] hover:text-electric-light dark:hover:text-electric hover:border-electric-light/45 dark:hover:border-electric/50 transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
-              >
-                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                  <rect width="4" height="12" x="2" y="9" />
-                  <circle cx="4" cy="4" r="2" />
                 </svg>
               </a>
             </nav>
@@ -929,14 +1004,14 @@
       </div>
     </footer>
 
-    <!-- Seletor de idioma (DE | PT | EN), tema Dark / Light, carrossel circular e fundo animado interativo -->
+    <!-- Seletor de idioma (DE | PT | EN | FR | IT), tema Dark / Light, carrossel circular e fundo animado interativo -->
     <script>
       (function () {
         var translations = {
           de: {
             pageTitle: 'Mendes Reinigung – Cleaning Service | Website im Aufbau',
             metaDescription:
-              'Professionelle Reinigung in Gsteigwiler und der Schweiz. Unser neuer Webauftritt entsteht gerade – für Anfragen und Offerten erreichen Sie uns direkt.',
+              'Professionelle Reinigung in Interlaken und der Schweiz. Unser neuer Webauftritt entsteht gerade – für Anfragen und Offerten erreichen Sie uns direkt.',
             badge: 'Website im Aufbau',
             mainNavLabel: 'Hauptnavigation',
             navHome: 'Start',
@@ -949,26 +1024,32 @@
             heroSubtitle:
               'Unser neuer Webauftritt entsteht gerade. Für Offerten und Termine erreichen Sie uns jederzeit direkt über die folgenden Kanäle.',
             heroCta: 'Kontakt aufnehmen',
-            tile1Title: 'Wohnung & Haus',
-            tile1Sub: 'Unterhalt & Grundreinigung',
-            tile2Title: 'Büro & Gewerbe',
-            tile2Sub: 'Praxen & Geschäftsräume',
-            tile3Title: 'Umzug & Übergabe',
-            tile3Sub: 'Gründliche Endreinigung',
+            tile1Title: 'Ferienwohnungen & Airbnb',
+            tile1Sub: 'Reinigung, Wäschewechsel & Gästevorbereitung',
+            tile2Title: 'Hotels & Gastgewerbe',
+            tile2Sub: 'Zimmerreinigung & Housekeeping',
+            tile3Title: 'Wohnung & Haus',
+            tile3Sub: 'Unterhalt & Grundreinigung',
+            tile4Title: 'Büro & Gewerbe',
+            tile4Sub: 'Praxen & Geschäftsräume',
+            tile5Title: 'Umzug & Übergabe',
+            tile5Sub: 'Gründliche Endreinigung',
             contactHeading: 'Direktkontakt',
-            contactNote: 'Antwort auf Anfrage · DE / PT / EN',
-            locationValue: 'Gsteigwiler, Schweiz',
+            contactNote: 'Antwort auf Anfrage · DE / PT / EN / FR / IT',
+            locationValue: 'Blumenstrasse 7 - 3800 Interlaken - Schweiz',
             servicesHeading: 'Leistungen',
-            service1Title: 'Wohnungs- & Hausreinigung',
-            service2Title: 'Büro- & Gewerbereinigung',
-            service3Title: 'Umzugs- & Endreinigung',
+            service1Title: 'Ferienwohnungen & Airbnb Reinigung',
+            service2Title: 'Hotels & Gastgewerbe Reinigung',
+            service3Title: 'Wohnungs- & Hausreinigung',
+            service4Title: 'Büro- & Gewerbereinigung',
+            service5Title: 'Umzugs- & Endreinigung',
             socialNavLabel: 'Soziale Medien',
             footerCopy: '© 2026 Mendes Reinigung – Cleaning Service. Alle Rechte vorbehalten.',
           },
           pt: {
             pageTitle: 'Mendes Reinigung – Cleaning Service | Website em Construção',
             metaDescription:
-              'Limpeza profissional em Gsteigwiler e na Suíça. O nosso novo website está em produção – para orçamentos e marcações, contacte-nos diretamente.',
+              'Limpeza profissional em Interlaken e na Suíça. O nosso novo website está em produção – para orçamentos e marcações, contacte-nos diretamente.',
             badge: 'Website em construção',
             mainNavLabel: 'Navegação principal',
             navHome: 'Início',
@@ -981,26 +1062,32 @@
             heroSubtitle:
               'O nosso novo website está em produção. Para orçamentos e marcações, continuamos disponíveis diretamente através dos canais abaixo.',
             heroCta: 'Entrar em contacto',
-            tile1Title: 'Residencial',
-            tile1Sub: 'Casas & apartamentos',
-            tile2Title: 'Escritórios',
-            tile2Sub: 'Espaços comerciais',
-            tile3Title: 'Fim de arrendamento',
-            tile3Sub: 'Limpeza de entrega',
+            tile1Title: 'Alojamentos & Airbnb',
+            tile1Sub: 'Troca de roupa & preparação para hóspedes',
+            tile2Title: 'Hotéis & Hotelaria',
+            tile2Sub: 'Quartos, áreas comuns & housekeeping',
+            tile3Title: 'Residencial',
+            tile3Sub: 'Casas & apartamentos',
+            tile4Title: 'Escritórios',
+            tile4Sub: 'Espaços comerciais',
+            tile5Title: 'Fim de arrendamento',
+            tile5Sub: 'Limpeza de entrega',
             contactHeading: 'Contactos diretos',
-            contactNote: 'Resposta sob consulta · DE / PT / EN',
-            locationValue: 'Gsteigwiler, Suíça',
+            contactNote: 'Resposta sob consulta · DE / PT / EN / FR / IT',
+            locationValue: 'Blumenstrasse 7 - 3800 Interlaken - Schweiz',
             servicesHeading: 'Serviços',
-            service1Title: 'Limpeza residencial',
-            service2Title: 'Escritórios e espaços comerciais',
-            service3Title: 'Fim de arrendamento',
+            service1Title: 'Limpeza de alojamentos turísticos e Airbnb',
+            service2Title: 'Limpeza de hotéis e hotelaria',
+            service3Title: 'Limpeza residencial',
+            service4Title: 'Escritórios e espaços comerciais',
+            service5Title: 'Fim de arrendamento',
             socialNavLabel: 'Redes sociais',
             footerCopy: '© 2026 Mendes Reinigung – Cleaning Service. Todos os direitos reservados.',
           },
           en: {
             pageTitle: 'Mendes Reinigung – Cleaning Service | Website Under Construction',
             metaDescription:
-              'Professional cleaning in Gsteigwiler and Switzerland. Our new website is in production – reach us directly for quotes and bookings.',
+              'Professional cleaning in Interlaken and Switzerland. Our new website is in production – reach us directly for quotes and bookings.',
             badge: 'Website under construction',
             mainNavLabel: 'Main navigation',
             navHome: 'Home',
@@ -1013,21 +1100,103 @@
             heroSubtitle:
               'Our new website is currently in production. For quotes and bookings, you can reach us directly through the channels below.',
             heroCta: 'Get in touch',
-            tile1Title: 'Residential',
-            tile1Sub: 'Homes & apartments',
-            tile2Title: 'Office & Commercial',
-            tile2Sub: 'Clinics & workspaces',
-            tile3Title: 'End-of-tenancy',
-            tile3Sub: 'Move-out handover',
+            tile1Title: 'Holiday Homes & Airbnb',
+            tile1Sub: 'Linen change & guest turnover',
+            tile2Title: 'Hotels & Hospitality',
+            tile2Sub: 'Room cleaning & housekeeping',
+            tile3Title: 'Residential',
+            tile3Sub: 'Homes & apartments',
+            tile4Title: 'Office & Commercial',
+            tile4Sub: 'Clinics & workspaces',
+            tile5Title: 'End-of-tenancy',
+            tile5Sub: 'Move-out handover',
             contactHeading: 'Direct contact',
-            contactNote: 'Reply on request · DE / PT / EN',
-            locationValue: 'Gsteigwiler, Switzerland',
+            contactNote: 'Reply on request · DE / PT / EN / FR / IT',
+            locationValue: 'Blumenstrasse 7 - 3800 Interlaken - Schweiz',
             servicesHeading: 'Services',
-            service1Title: 'Residential cleaning',
-            service2Title: 'Office & commercial cleaning',
-            service3Title: 'End-of-tenancy cleaning',
+            service1Title: 'Holiday home & Airbnb cleaning',
+            service2Title: 'Hotel & hospitality cleaning',
+            service3Title: 'Residential cleaning',
+            service4Title: 'Office & commercial cleaning',
+            service5Title: 'End-of-tenancy cleaning',
             socialNavLabel: 'Social media',
             footerCopy: '© 2026 Mendes Reinigung – Cleaning Service. All rights reserved.',
+          },
+          fr: {
+            pageTitle: 'Mendes Reinigung – Cleaning Service | Site en construction',
+            metaDescription:
+              'Nettoyage professionnel à Interlaken et en Suisse. Notre nouveau site est en préparation – pour toute demande ou devis, contactez-nous directement.',
+            badge: 'Site en construction',
+            mainNavLabel: 'Navigation principale',
+            navHome: 'Accueil',
+            navContact: 'Contact',
+            langNavLabel: 'Choix de la langue',
+            themeToLight: 'Activer le mode clair',
+            themeToDark: 'Activer le mode sombre',
+            heroTitleAccent: 'Nettoyage',
+            heroTitleRest: 'professionnel',
+            heroSubtitle:
+              'Notre nouveau site est en cours de création. Pour vos devis et rendez-vous, nous restons joignables directement via les canaux ci-dessous.',
+            heroCta: 'Nous contacter',
+            tile1Title: 'Locations & Airbnb',
+            tile1Sub: 'Nettoyage, linge & accueil des hôtes',
+            tile2Title: 'Hôtels & Hôtellerie',
+            tile2Sub: 'Chambres & service d’étage',
+            tile3Title: 'Résidentiel',
+            tile3Sub: 'Maisons & appartements',
+            tile4Title: 'Bureaux & commerces',
+            tile4Sub: 'Cabinets & locaux pros',
+            tile5Title: 'Fin de bail',
+            tile5Sub: 'Nettoyage de remise',
+            contactHeading: 'Contact direct',
+            contactNote: 'Réponse sur demande · DE / PT / EN / FR / IT',
+            locationValue: 'Blumenstrasse 7 - 3800 Interlaken - Schweiz',
+            servicesHeading: 'Services',
+            service1Title: 'Nettoyage de locations & Airbnb',
+            service2Title: 'Nettoyage d’hôtels & hôtellerie',
+            service3Title: 'Nettoyage résidentiel',
+            service4Title: 'Nettoyage de bureaux & commerces',
+            service5Title: 'Nettoyage de fin de bail',
+            socialNavLabel: 'Réseaux sociaux',
+            footerCopy: '© 2026 Mendes Reinigung – Cleaning Service. Tous droits réservés.',
+          },
+          it: {
+            pageTitle: 'Mendes Reinigung – Cleaning Service | Sito in costruzione',
+            metaDescription:
+              'Pulizie professionali a Interlaken e in Svizzera. Il nostro nuovo sito è in preparazione – per preventivi e richieste contattateci direttamente.',
+            badge: 'Sito in costruzione',
+            mainNavLabel: 'Navigazione principale',
+            navHome: 'Home',
+            navContact: 'Contatti',
+            langNavLabel: 'Selezione della lingua',
+            themeToLight: 'Attiva la modalità chiara',
+            themeToDark: 'Attiva la modalità scura',
+            heroTitleAccent: 'Pulizie',
+            heroTitleRest: 'professionali',
+            heroSubtitle:
+              'Il nostro nuovo sito è in fase di realizzazione. Per preventivi e appuntamenti siamo sempre raggiungibili tramite i canali qui sotto.',
+            heroCta: 'Contattaci',
+            tile1Title: 'Case vacanza & Airbnb',
+            tile1Sub: 'Pulizia, cambio biancheria & preparazione ospiti',
+            tile2Title: 'Hotel & Ospitalità',
+            tile2Sub: 'Pulizia camere & housekeeping',
+            tile3Title: 'Residenziale',
+            tile3Sub: 'Case & appartamenti',
+            tile4Title: 'Uffici & aziende',
+            tile4Sub: 'Studi & spazi commerciali',
+            tile5Title: 'Fine locazione',
+            tile5Sub: 'Pulizia di consegna',
+            contactHeading: 'Contatto diretto',
+            contactNote: 'Risposta su richiesta · DE / PT / EN / FR / IT',
+            locationValue: 'Blumenstrasse 7 - 3800 Interlaken - Schweiz',
+            servicesHeading: 'Servizi',
+            service1Title: 'Pulizia case vacanza e Airbnb',
+            service2Title: 'Pulizia hotel e ospitalità',
+            service3Title: 'Pulizia residenziale',
+            service4Title: 'Pulizia uffici e spazi commerciali',
+            service5Title: 'Pulizia di fine locazione',
+            socialNavLabel: 'Social media',
+            footerCopy: '© 2026 Mendes Reinigung – Cleaning Service. Tutti i diritti riservati.',
           },
         };
 
@@ -1151,7 +1320,7 @@
         setLanguage(initialLang);
 
         /* =====================================================================
-           Showcase circular interativo do Hero (ligado aos 3 cartões de serviço)
+           Showcase circular interativo do Hero (ligado aos 5 cartões de serviço)
            ===================================================================== */
         var slides = document.querySelectorAll('.hero-slide');
         var heroTabs = document.querySelectorAll('.hero-tab');
@@ -1159,12 +1328,14 @@
         var activeSlide = 0;
 
         function setHeroSlide(index) {
-          activeSlide = index;
+          var total = slides.length;
+          if (!total) return;
+          activeSlide = ((index % total) + total) % total;
           slides.forEach(function (img, i) {
-            img.classList.toggle('is-active', i === index);
+            img.classList.toggle('is-active', i === activeSlide);
           });
           heroTabs.forEach(function (tab, i) {
-            var selected = i === index;
+            var selected = i === activeSlide;
             tab.setAttribute('aria-selected', String(selected));
             if (selected) {
               tab.classList.add(
@@ -1205,7 +1376,7 @@
             }
           });
           heroDots.forEach(function (dot, i) {
-            var selected = i === index;
+            var selected = i === activeSlide;
             if (selected) {
               dot.classList.add('w-7', 'bg-navy', 'dark:bg-electric');
               dot.classList.remove('w-2.5', 'bg-navy/25', 'hover:bg-navy/50', 'dark:bg-white/25', 'dark:hover:bg-white/50');
@@ -1219,6 +1390,19 @@
         heroTabs.forEach(function (tab) {
           tab.addEventListener('click', function () {
             setHeroSlide(Number(tab.getAttribute('data-hero-service')));
+          });
+          tab.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+              e.preventDefault();
+              var next = (Number(tab.getAttribute('data-hero-service')) + 1) % heroTabs.length;
+              setHeroSlide(next);
+              heroTabs[next].focus();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              var prev = (Number(tab.getAttribute('data-hero-service')) - 1 + heroTabs.length) % heroTabs.length;
+              setHeroSlide(prev);
+              heroTabs[prev].focus();
+            }
           });
         });
 
