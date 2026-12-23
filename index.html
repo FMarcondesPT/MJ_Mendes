@@ -107,6 +107,19 @@
         }
       }
 
+      /* Símbolo Instagram aumentado em 80% sem moldura externa (independente do CDN) */
+      .social-ig-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        border-radius: 12px;
+      }
+      .social-ig-icon {
+        width: 33px;
+        height: 33px;
+      }
+
       /* Camadas das ondas orgânicas do Hero (valores rgba explícitos para fidelidade em ambos os temas) */
       .wave-back {
         fill: rgba(107, 228, 242, 0.38);
@@ -541,7 +554,7 @@
                 <span aria-hidden="true" class="inline-block w-5 h-[2.5px] rounded-full bg-gradient-to-r from-electric-light to-emeraldbrand-light dark:from-electric dark:to-emeraldbrand shrink-0"></span>
                 <span data-i18n="badge">Website im Aufbau</span>
                 <span aria-hidden="true" class="text-black/20 dark:text-white/25">·</span>
-                <span data-i18n="locationValue">Blumenstrasse 7 - 3800 Interlaken - Schweiz</span>
+                <span data-i18n="locationValue">Interlaken - Schweiz</span>
               </div>
 
               <!-- Título principal com destaque cromático no primeiro termo -->
@@ -968,7 +981,7 @@
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
-                <span data-i18n="locationValue">Blumenstrasse 7 - 3800 Interlaken - Schweiz</span>
+                <span data-i18n="locationValue">Interlaken - Schweiz</span>
               </div>
             </div>
 
@@ -988,9 +1001,9 @@
                 rel="noopener noreferrer"
                 aria-label="Instagram"
                 title="Instagram"
-                class="flex items-center justify-center w-10 h-10 rounded-xl border border-black/[0.08] dark:border-white/[0.11] bg-white dark:bg-[#0B121E] text-slate-600 dark:text-[#A3B2C6] hover:text-electric-light dark:hover:text-electric hover:border-electric-light/45 dark:hover:border-electric/50 transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
+                class="social-ig-btn text-slate-600 dark:text-[#A3B2C6] hover:text-electric-light dark:hover:text-electric transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-light dark:focus-visible:ring-electric"
               >
-                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="social-ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
@@ -1043,7 +1056,7 @@
             tile5Sub: 'Gründliche Endreinigung',
             contactHeading: 'Direktkontakt',
             contactNote: 'Antwort auf Anfrage · DE / PT / EN / FR / IT',
-            locationValue: 'Blumenstrasse 7 - 3800 Interlaken - Schweiz',
+            locationValue: 'Interlaken - Schweiz',
             servicesHeading: 'Leistungen',
             service1Title: 'Ferienwohnungen & Airbnb Reinigung',
             service2Title: 'Hotels & Gastgewerbe Reinigung',
@@ -1081,7 +1094,7 @@
             tile5Sub: 'Limpeza de entrega',
             contactHeading: 'Contactos diretos',
             contactNote: 'Resposta sob consulta · DE / PT / EN / FR / IT',
-            locationValue: 'Blumenstrasse 7 - 3800 Interlaken - Schweiz',
+            locationValue: 'Interlaken - Schweiz',
             servicesHeading: 'Serviços',
             service1Title: 'Limpeza de alojamentos turísticos e Airbnb',
             service2Title: 'Limpeza de hotéis e hotelaria',
@@ -1119,7 +1132,7 @@
             tile5Sub: 'Move-out handover',
             contactHeading: 'Direct contact',
             contactNote: 'Reply on request · DE / PT / EN / FR / IT',
-            locationValue: 'Blumenstrasse 7 - 3800 Interlaken - Schweiz',
+            locationValue: 'Interlaken - Schweiz',
             servicesHeading: 'Services',
             service1Title: 'Holiday home & Airbnb cleaning',
             service2Title: 'Hotel & hospitality cleaning',
@@ -1157,7 +1170,7 @@
             tile5Sub: 'Nettoyage de remise',
             contactHeading: 'Contact direct',
             contactNote: 'Réponse sur demande · DE / PT / EN / FR / IT',
-            locationValue: 'Blumenstrasse 7 - 3800 Interlaken - Schweiz',
+            locationValue: 'Interlaken - Schweiz',
             servicesHeading: 'Services',
             service1Title: 'Nettoyage de locations & Airbnb',
             service2Title: 'Nettoyage d’hôtels & hôtellerie',
@@ -1195,7 +1208,7 @@
             tile5Sub: 'Pulizia di consegna',
             contactHeading: 'Contatto diretto',
             contactNote: 'Risposta su richiesta · DE / PT / EN / FR / IT',
-            locationValue: 'Blumenstrasse 7 - 3800 Interlaken - Schweiz',
+            locationValue: 'Interlaken - Schweiz',
             servicesHeading: 'Servizi',
             service1Title: 'Pulizia case vacanza e Airbnb',
             service2Title: 'Pulizia hotel e ospitalità',
